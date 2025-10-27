@@ -1,0 +1,275 @@
+<p-panel [header]="editando() ? 'Editar Evento' : 'Nuevo Evento'">
+  <ng-template #icons>
+    <p-button (click)="onSalir()" icon="pi pi-times" [rounded]="true" [text]="true" [raised]="true" severity="danger" />
+  </ng-template>
+  
+  <div>
+    <div class="color:red mb-4">
+      {{error()}}
+    </div>
+    
+    <form action="" [formGroup]="datosFormGroup">
+      <!-- Información Básica del Evento -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- Nombre del Evento -->
+        <div>
+          <p-floatlabel>
+            <input id="name" pInputText autocomplete="off" formControlName="name" name="name" 
+                   [class]="hasError('name') ? 'ng-invalid ng-dirty' : ''" />
+            <label for="name">Nombre del Evento *</label>
+          </p-floatlabel>
+          @if(hasError('name')){
+            <p-message severity="error">
+              {{getErrorMessage('name')}}
+            </p-message>
+          }
+        </div>
+
+        <!-- Categoría -->
+        <div>
+          <p-floatlabel>
+            <select id="categoria" pInputText formControlName="categoria" 
+                    [class]="hasError('categoria') ? 'ng-invalid ng-dirty w-full' : 'w-full'"
+                    class="w-full p-2 border rounded">
+              <option value="">Selecciona una categoría</option>
+              @for(cat of categorias; track cat) {
+                <option [value]="cat">{{cat | titlecase}}</option>
+              }
+            </select>
+            <label for="categoria">Categoría</label>
+          </p-floatlabel>
+        </div>
+      </div>
+
+      <!-- Selección de Salón -->
+      <div class="mb-4">
+        <p-floatlabel>
+          <select id="salonId" pInputText formControlName="salonId" 
+                  [class]="hasError('salonId') ? 'ng-invalid ng-dirty w-full' : 'w-full'"
+                  class="w-full p-2 border rounded">
+            <option value="">Selecciona un salón *</option>
+            @for(salon of salones(); track salon.id) {
+              <option [value]="salon.id">
+                {{salon.name}} - {{salon.address}} (Capacidad: {{salon.capacity || salon.sillas}})
+              </option>
+            }
+          </select>
+          <label for="salonId">Salón *</label>
+        </p-floatlabel>
+        @if(hasError('salonId')){
+          <p-message severity="error">
+            {{getErrorMessage('salonId')}}
+          </p-message>
+        }
+        @if(datosFormGroup.get('salonId')?.value){
+          <div class="mt-2 p-2 bg-green-50 border border-green-200 rounded">
+            <p class="text-green-800 text-sm">
+              <i class="pi pi-check-circle mr-2"></i>
+              {{getSalonSeleccionadoInfo()}}
+            </p>
+          </div>
+        }
+      </div>
+
+      <!-- Fecha y Horario -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <!-- Fecha del Evento -->
+        <div>
+          <p-floatlabel>
+            <input 
+              type="date"
+              id="fechaEvento" 
+              pInputText
+              formControlName="fechaEvento" 
+              [min]="getMinDate()"
+              [class]="hasError('fechaEvento') ? 'ng-invalid ng-dirty' : ''"
+            />
+            <label for="fechaEvento">Fecha del Evento *</label>
+          </p-floatlabel>
+          @if(hasError('fechaEvento')){
+            <p-message severity="error">
+              {{getErrorMessage('fechaEvento')}}
+            </p-message>
+          }
+        </div>
+
+        <!-- Hora de Inicio -->
+        <div>
+          <p-floatlabel>
+            <input 
+              type="time"
+              id="horaInicio" 
+              pInputText 
+              formControlName="horaInicio" 
+              [class]="hasError('horaInicio') ? 'ng-invalid ng-dirty' : ''"
+            />
+            <label for="horaInicio">Hora Inicio *</label>
+          </p-floatlabel>
+          @if(hasError('horaInicio')){
+            <p-message severity="error">
+              {{getErrorMessage('horaInicio')}}
+            </p-message>
+          }
+        </div>
+
+        <!-- Hora de Fin -->
+        <div>
+          <p-floatlabel>
+            <input 
+              type="time"
+              id="horaFin" 
+              pInputText 
+              formControlName="horaFin" 
+              [class]="hasError('horaFin') ? 'ng-invalid ng-dirty' : ''"
+            />
+            <label for="horaFin">Hora Fin *</label>
+          </p-floatlabel>
+          @if(hasError('horaFin')){
+            <p-message severity="error">
+              {{getErrorMessage('horaFin')}}
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <!-- Ubicación y Capacidad -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- Ubicación -->
+        <div>
+          <p-floatlabel>
+            <input 
+              id="ubicacion" 
+              pInputText 
+              autocomplete="off" 
+              formControlName="ubicacion" 
+              [class]="hasError('ubicacion') ? 'ng-invalid ng-dirty' : ''"
+            />
+            <label for="ubicacion">Ubicación *</label>
+          </p-floatlabel>
+          @if(hasError('ubicacion')){
+            <p-message severity="error">
+              {{getErrorMessage('ubicacion')}}
+            </p-message>
+          }
+        </div>
+
+        <!-- Capacidad -->
+        <div>
+          <p-floatlabel>
+            <p-inputNumber 
+              id="capacity" 
+              formControlName="capacity" 
+              mode="decimal" 
+              [min]="1"
+              [class]="hasError('capacity') ? 'ng-invalid ng-dirty' : ''"
+            />
+            <label for="capacity">Capacidad *</label>
+          </p-floatlabel>
+          @if(hasError('capacity')){
+            <p-message severity="error">
+              {{getErrorMessage('capacity')}}
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <!-- Precio y Estado -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- Precio del Boleto -->
+        <div>
+          <p-floatlabel>
+            <p-inputNumber 
+              id="priceBoleto" 
+              formControlName="priceBoleto" 
+              mode="currency" 
+              currency="USD" 
+              [min]="0"
+              [class]="hasError('priceBoleto') ? 'ng-invalid ng-dirty' : ''"
+            />
+            <label for="priceBoleto">Precio del Boleto</label>
+          </p-floatlabel>
+          @if(hasError('priceBoleto')){
+            <p-message severity="error">
+              {{getErrorMessage('priceBoleto')}}
+            </p-message>
+          }
+          <small class="text-surface-500">Dejar en 0 para evento gratuito</small>
+        </div>
+
+        <!-- Estado -->
+        <div>
+          <p-floatlabel>
+            <select id="estado" pInputText formControlName="estado" 
+                    [class]="hasError('estado') ? 'ng-invalid ng-dirty w-full' : 'w-full'"
+                    class="w-full p-2 border rounded">
+              @for(estado of estados; track estado) {
+                <option [value]="estado">{{estado | titlecase}}</option>
+              }
+            </select>
+            <label for="estado">Estado</label>
+          </p-floatlabel>
+        </div>
+      </div>
+
+      <!-- Información de Contacto -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- Teléfono -->
+        <div>
+          <p-floatlabel>
+            <input id="phone" pInputText autocomplete="off" formControlName="phone" />
+            <label for="phone">Teléfono de Contacto</label>
+          </p-floatlabel>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <p-floatlabel>
+            <input id="email" pInputText autocomplete="off" formControlName="email" 
+                   [class]="hasError('email') ? 'ng-invalid ng-dirty' : ''" />
+            <label for="email">Email de Contacto</label>
+          </p-floatlabel>
+          @if(hasError('email')){
+            <p-message severity="error">
+              {{getErrorMessage('email')}}
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <!-- Descripción -->
+      <div class="mb-4">
+        <p-floatlabel>
+          <textarea 
+            id="description" 
+            pInputTextarea 
+            formControlName="description" 
+            rows="4" 
+            style="resize: none;"
+            placeholder="Descripción detallada del evento..."
+            class="w-full"
+          ></textarea>
+          <label for="description">Descripción del Evento</label>
+        </p-floatlabel>
+      </div>
+
+      <!-- Botones -->
+      <!-- En la sección de botones -->
+<div class="flex gap-2 justify-end">
+  <p-button 
+    (click)="onSalir()" 
+    label="Cancelar" 
+    severity="secondary" 
+    [disabled]="loading()" 
+  />
+  <p-button 
+    (click)="guardar()" 
+    [label]="editando() ? 'Actualizar Evento' : 'Crear Evento'" 
+    icon="pi pi-check" 
+    iconPos="right" 
+    [loading]="loading()" 
+    [disabled]="datosFormGroup.invalid"
+  />
+</div>
+    </form>
+  </div>
+</p-panel>

@@ -1,0 +1,395 @@
+/* Contenedor principal del formulario */
+:host {
+  display: block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* Panel principal */
+::ng-deep .p-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+::ng-deep .p-panel .p-panel-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+  font-size: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+::ng-deep .p-panel .p-panel-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+/* Contenido del formulario */
+::ng-deep .p-panel .p-panel-content {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Mensaje de error */
+.error-message {
+  background: linear-gradient(135deg, #fed7d7, #feb2b2);
+  color: #c53030;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid #e53e3e;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Float labels mejorados */
+::ng-deep .p-floatlabel {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+::ng-deep .p-floatlabel label {
+  color: #4a5568;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  padding: 0 0.5rem;
+  left: 0.75rem;
+}
+
+::ng-deep .p-floatlabel input,
+::ng-deep .p-floatlabel select,
+::ng-deep .p-floatlabel textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+::ng-deep .p-floatlabel input:focus,
+::ng-deep .p-floatlabel select:focus,
+::ng-deep .p-floatlabel textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+::ng-deep .p-floatlabel input:hover,
+::ng-deep .p-floatlabel select:hover,
+::ng-deep .p-floatlabel textarea:hover {
+  border-color: #cbd5e0;
+}
+
+/* Inputs de PrimeNG */
+::ng-deep .p-inputnumber,
+::ng-deep .p-inputtext {
+  width: 100%;
+}
+
+::ng-deep .p-inputnumber .p-inputtext,
+::ng-deep .p-inputtext {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+::ng-deep .p-inputnumber .p-inputtext:focus,
+::ng-deep .p-inputtext:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.15);
+}
+
+/* Estados de error */
+::ng-deep .ng-invalid.ng-dirty {
+  border-color: #e53e3e !important;
+  background: linear-gradient(135deg, #fff5f5, #fed7d7);
+}
+
+::ng-deep .ng-invalid.ng-dirty:focus {
+  border-color: #c53030 !important;
+  box-shadow: 0 4px 20px rgba(229, 62, 62, 0.15) !important;
+}
+
+/* Mensajes de error */
+::ng-deep .p-message {
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+::ng-deep .p-message.p-message-error {
+  background: linear-gradient(135deg, #fed7d7, #feb2b2);
+  color: #c53030;
+  border-left: 4px solid #e53e3e;
+}
+
+/* Selects personalizados */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'><path fill='%23666' d='M2 0L0 2h4zm0 5L0 3h4z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.65rem;
+  padding-right: 2.5rem !important;
+}
+
+/* Textarea */
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Información del salón seleccionado */
+.salon-info {
+  background: linear-gradient(135deg, #c6f6d5, #9ae6b4);
+  color: #276749;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border-left: 4px solid #38a169;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.salon-info i {
+  color: #38a169;
+}
+
+/* Botones */
+::ng-deep .p-button {
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+::ng-deep .p-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+::ng-deep .p-button:hover::before {
+  left: 100%;
+}
+
+::ng-deep .p-button.p-button-success {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+}
+
+::ng-deep .p-button.p-button-success:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+}
+
+::ng-deep .p-button.p-button-secondary {
+  background: linear-gradient(135deg, #a0aec0, #718096);
+  color: white;
+}
+
+::ng-deep .p-button.p-button-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(160, 174, 192, 0.4);
+}
+
+::ng-deep .p-button.p-button-danger {
+  background: linear-gradient(135deg, #f56565, #e53e3e);
+}
+
+::ng-deep .p-button.p-button-danger:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(245, 101, 101, 0.4);
+}
+
+::ng-deep .p-button:disabled {
+  opacity: 0.6;
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Grid y layout */
+.grid {
+  gap: 1.5rem;
+}
+
+/* Textos pequeños */
+small {
+  color: #718096;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* Iconos en los mensajes */
+::ng-deep .p-message .pi {
+  font-size: 1.1rem;
+}
+
+/* Efectos de carga */
+::ng-deep .p-button-loading {
+  position: relative;
+  color: transparent !important;
+}
+
+::ng-deep .p-button-loading::after {
+  content: '';
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  top: 50%;
+  left: 50%;
+  margin: -0.5rem 0 0 -0.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 2px solid white;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  :host {
+    padding: 0.5rem;
+  }
+  
+  ::ng-deep .p-panel .p-panel-content {
+    padding: 1rem;
+  }
+  
+  ::ng-deep .p-panel .p-panel-header {
+    padding: 1rem 1.5rem;
+    font-size: 1.25rem;
+  }
+  
+  ::ng-deep .p-button {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .grid {
+    gap: 1rem;
+  }
+}
+
+/* Scrollbar personalizada */
+::ng-deep .p-panel .p-panel-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+::ng-deep .p-panel .p-panel-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::ng-deep .p-panel .p-panel-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 3px;
+}
+
+::ng-deep .p-panel .p-panel-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a6fd8, #6b419c);
+}
+
+/* Efectos de focus mejorados */
+::ng-deep .p-floatlabel input:focus + label,
+::ng-deep .p-floatlabel select:focus + label,
+::ng-deep .p-floatlabel textarea:focus + label {
+  color: #667eea;
+  transform: translateY(-0.5rem) scale(0.85);
+}
+
+::ng-deep .p-floatlabel input:not(:placeholder-shown) + label,
+::ng-deep .p-floatlabel select:not([value=""]) + label,
+::ng-deep .p-floatlabel textarea:not(:placeholder-shown) + label {
+  transform: translateY(-0.5rem) scale(0.85);
+  color: #667eea;
+}
+
+/* Placeholders personalizados */
+::ng-deep .p-floatlabel input::placeholder,
+::ng-deep .p-floatlabel textarea::placeholder {
+  color: #a0aec0;
+  opacity: 0.7;
+}
+
+/* Mejoras para dark mode */
+@media (prefers-color-scheme: dark) {
+  ::ng-deep .p-panel .p-panel-content {
+    background: rgba(45, 55, 72, 0.9);
+    color: #e2e8f0;
+  }
+  
+  ::ng-deep .p-floatlabel input,
+  ::ng-deep .p-floatlabel select,
+  ::ng-deep .p-floatlabel textarea {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+  
+  ::ng-deep .p-floatlabel label {
+    background: #2d3748;
+    color: #cbd5e0;
+  }
+  
+  ::ng-deep .p-floatlabel input:focus,
+  ::ng-deep .p-floatlabel select:focus,
+  ::ng-deep .p-floatlabel textarea:focus {
+    border-color: #667eea;
+  }
+}

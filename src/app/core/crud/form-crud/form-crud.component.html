@@ -1,0 +1,84 @@
+<p-panel header="Formulario de Datos">
+  <ng-template #icons>
+    <p-button (click)="onSalir()" icon="pi pi-times" [rounded]="true" [text]="true" [raised]="true" severity="danger" />
+  </ng-template>
+  <div>
+  <div class="color:red">
+     {{error()}}
+  </div>
+  <div style="color: red;">
+    {{data()?.id}}
+    {{editando()}}
+  </div>
+  <form action="" [formGroup]="datosFormGroup" (submit)="enviar()" >
+    <div class="grid grid-cols-1 gap-4">
+      <div>
+        <p-floatlabel variant="on">
+          <input id="name" [invalid]="hasError('name')" pInputText autocomplete="off" formControlName="name" name="name" />
+          <label for="name">Nombre</label>
+        </p-floatlabel>
+
+        @if(hasError('name')){
+          <p-message severity="error">
+            {{getErrorMessage('name')}}
+          </p-message>
+        }
+      </div>
+      <div>
+        <p-floatlabel variant="on">
+          <input id="email" [invalid]="hasError('email')" pInputText autocomplete="off" formControlName="email" name="email" />
+          <label for="email">Email</label>
+        </p-floatlabel>
+
+        @if(hasError('email')){
+          <p-message severity="error">
+            {{getErrorMessage('email')}}
+          </p-message>
+        }
+        @if (emailError()) {
+            <p-message class="p-error">
+              {{ emailError() }}
+            </p-message>
+          }
+      </div>
+
+      <!-- Campo Rol con Select nativo -->
+      
+      @if(editando()){
+        <div>
+  <label for="rol" class="block text-sm font-medium mb-2">Rol *</label>
+  <p-listbox 
+    [options]="rolesDisponibles"
+    formControlName="rol"
+    optionLabel="label"
+    [style]="{'width': '100%'}"
+    Style="max-height: 120px"
+  />
+  @if(hasError('rol')){
+    <p-message severity="error">
+      {{getErrorMessage('rol')}}
+    </p-message>
+  }
+</div>
+      }@else{
+        <div>
+          <p-floatlabel variant="on">
+            <input id="password" [invalid]="hasError('password')" pInputText autocomplete="off" formControlName="password" name="password" type="password" />
+            <label for="password">Password</label>
+          </p-floatlabel>
+
+          @if(hasError('password')){
+            <p-message severity="error">
+              {{getErrorMessage('password')}}
+            </p-message>
+          }
+        </div>
+      }
+    </div>
+    
+    <div class="mt-4">
+      <p-button (click)="guardar()" label="guardar" icon="pi pi-check" iconPos="right" [loading]="loading()" />
+    </div>
+  </form>
+</div>
+</p-panel>

@@ -1,0 +1,117 @@
+.header-container {
+  background: linear-gradient(135deg, #7684c4 0%, #2d2872 100%);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+::ng-deep .custom-menubar {
+  background: transparent !important;
+  border: none !important;
+  padding: 0.5rem 1rem;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.brand-link:hover {
+  color: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+.brand-text {
+  margin-left: 0.5rem;
+}
+
+.nav-section {
+  flex: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  margin-left: 2rem;
+}
+
+::ng-deep .nav-links .p-button {
+  color: white !important;
+  border-color: transparent !important;
+}
+
+::ng-deep .nav-links .p-button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.user-name {
+  font-weight: 500;
+  color: white;
+}
+
+.auth-buttons {
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep .auth-buttons .p-button {
+  font-weight: 500;
+}
+
+::ng-deep .user-info .p-avatar {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    margin-left: 1rem;
+  }
+  
+  .user-name {
+    display: none;
+  }
+  
+  .auth-buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .auth-buttons .p-button {
+    margin-right: 0 !important;
+  }
+}
+
+/* Animaciones */
+.brand-link, 
+::ng-deep .p-button {
+  transition: all 0.3s ease;
+}
+
+::ng-deep .p-button:focus {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2) !important;
+}

@@ -1,0 +1,209 @@
+<!-- AÑADE ESTO AL PRINCIPIO -->
+<p-confirmDialog 
+    [style]="{width: '50vw'}" 
+    [baseZIndex]="10000"
+    acceptButtonStyleClass="p-button-success"
+    rejectButtonStyleClass="p-button-secondary">
+</p-confirmDialog>
+
+<p-panel [header]="getHeader()">
+  <ng-template #icons>
+    <p-button 
+      (click)="onSalir()" 
+      icon="pi pi-times" 
+      [rounded]="true" 
+      [text]="true" 
+      [raised]="true" 
+      severity="danger" 
+      [disabled]="loading()" />
+  </ng-template>
+  
+  <div class="compra-container">
+    
+    <!-- PASO 1: Formulario de Compra -->
+    @if (pasoActual() === 'compra' && evento()) {
+      <div class="evento-info">
+        <p-card class="mb-4">
+          <div class="flex items-center gap-4">
+            @if(evento()!.images && evento()!.images!.length > 0) {
+              <img 
+                [src]="evento()!.images![0]" 
+                [alt]="evento()!.name"
+                class="w-20 h-20 object-cover rounded-lg" />
+            }
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-surface-900 mb-2">
+                {{ evento()!.name }}
+              </h3>
+              <div class="grid grid-cols-2 gap-2 text-sm text-surface-600">
+                <div class="flex items-center">
+                  <i class="pi pi-calendar mr-2"></i>
+                  <span>{{ evento()!.fechaEvento | date:'mediumDate' }}</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="pi pi-clock mr-2"></i>
+                  <span>{{ evento()!.horaInicio }} - {{ evento()!.horaFin }}</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="pi pi-map-marker mr-2"></i>
+                  <span>{{ evento()!.ubicacion }}</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="pi pi-tag mr-2"></i>
+                  <span>{{ evento()!.categoria || 'Sin categoría' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </p-card>
+
+        <!-- Información de precio -->
+        <div class="precio-section text-center mb-6">
+          <div class="text-3xl font-bold text-primary mb-2">
+            {{ getPrecioFormateado() }}
+          </div>
+          <p class="text-surface-600">Precio por boleto</p>
+        </div>
+
+        <!-- Información adicional -->
+        <div class="info-adicional bg-surface-50 p-4 rounded-lg mb-6">
+          <h4 class="font-semibold text-surface-900 mb-3">Información de la compra:</h4>
+          <ul class="space-y-2 text-sm text-surface-600">
+            <li class="flex items-center">
+              <i class="pi pi-check-circle text-green-500 mr-2"></i>
+              Boleto válido para una persona
+            </li>
+            <li class="flex items-center">
+              <i class="pi pi-check-circle text-green-500 mr-2"></i>
+              Acceso al evento completo
+            </li>
+            <li class="flex items-center">
+              <i class="pi pi-check-circle text-green-500 mr-2"></i>
+              Confirmación inmediata
+            </li>
+            <li class="flex items-center">
+              <i class="pi pi-check-circle text-green-500 mr-2"></i>
+              Código QR para entrada
+            </li>
+            @if(evento()!.description) {
+              <li class="mt-3 text-surface-500">
+                {{ evento()!.description }}
+              </li>
+            }
+          </ul>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="flex gap-3 justify-center">
+          <p-button 
+            (click)="onSalir()" 
+            label="Cancelar" 
+            severity="secondary" 
+            [disabled]="loading()" 
+            icon="pi pi-times" />
+          
+          <p-button 
+            (click)="confirmarCompra($event)" 
+            label="Confirmar Compra" 
+            severity="success" 
+            [loading]="loading()" 
+            icon="pi pi-shopping-cart" 
+            iconPos="right" />
+        </div>
+      </div>
+    }
+
+    <!-- PASO 2: QR Generado -->
+    @else if (pasoActual() === 'qr' && compraData()) {
+      <div class="qr-content text-center">
+        <div class="success-header mb-6">
+          <i class="pi pi-check-circle text-5xl text-green-500 mb-3"></i>
+          <h2 class="text-2xl font-bold text-surface-900 mb-2">¡Compra Exitosa!</h2>
+          <p class="text-surface-600">
+            Tu boleto para <strong>{{ evento()?.name }}</strong> ha sido generado exitosamente.
+          </p>
+        </div>
+
+        <!-- Componente QR -->
+        <div class="qr-display mb-6">
+          <div class="qr-container bg-white p-6 rounded-lg border-2 border-dashed border-surface-200">
+            <app-generar-qr 
+              #qrComponent
+              [texto]="generarContenidoQr()"
+              [tamano]="200"
+              [colorOscuro]="'#1f2937'"
+              [colorClaro]="'#ffffff'">
+            </app-generar-qr>
+          </div>
+        </div>
+
+        <!-- Información del boleto -->
+        <div class="boleto-info bg-surface-50 p-4 rounded-lg mb-6 text-left">
+          <h4 class="font-semibold text-surface-900 mb-3 text-center">Información del Boleto</h4>
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <span class="text-surface-600">Código:</span>
+              <strong class="text-surface-900">{{ compraData()?.codigoQr }}</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-surface-600">Evento:</span>
+              <span class="text-surface-900">{{ evento()?.name }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-surface-600">Fecha compra:</span>
+              <span class="text-surface-900">{{ compraData()?.fechaCompra | date:'medium' }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-surface-600">Precio:</span>
+              <span class="font-semibold text-surface-900">{{ getPrecioFormateado() }}</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-sm text-surface-500 mb-6">
+          <i class="pi pi-info-circle mr-1"></i>
+          Presenta este código QR en la entrada del evento para validar tu acceso.
+        </p>
+
+        <!-- Botones de acción -->
+        <div class="flex gap-3 justify-center">
+          <p-button 
+            label="Descargar QR" 
+            icon="pi pi-download" 
+            severity="info" 
+            (click)="descargarQr()" />
+          
+          <p-button 
+            label="Finalizar" 
+            icon="pi pi-check" 
+            severity="success" 
+            (click)="finalizar()" />
+        </div>
+      </div>
+    }
+
+    <!-- Evento no encontrado -->
+    @else if (!evento()) {
+      <div class="text-center py-8">
+        <i class="pi pi-exclamation-triangle text-4xl text-surface-400 mb-4"></i>
+        <p class="text-surface-500">No se encontró información del evento</p>
+        <p-button 
+          (click)="onSalir()" 
+          label="Volver" 
+          severity="secondary" 
+          class="mt-4" />
+      </div>
+    }
+
+    <!-- Loading -->
+    @if (loading()) {
+      <div class="loading-overlay">
+        <div class="loading-content">
+          <i class="pi pi-spin pi-spinner text-4xl text-primary"></i>
+          <p class="mt-2 text-surface-600">Procesando compra...</p>
+        </div>
+      </div>
+    }
+  </div>
+</p-panel>
+<p-toast></p-toast>

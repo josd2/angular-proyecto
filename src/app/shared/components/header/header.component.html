@@ -1,0 +1,84 @@
+<div class="header-container">
+  <!-- Logo/Brand -->
+  <div class="brand-section">
+    <a href="/" class="brand-link">
+      <i class="pi pi-building text-xl mr-2"></i>
+      <span class="brand-text">EventManager</span>
+    </a>
+  </div>
+
+  <!-- Navegación -->
+  <div class="nav-section">
+    <p-menubar [model]="menuItems" [styleClass]="'custom-menubar'">
+      <ng-template pTemplate="start">
+        <div class="nav-links">
+          <a pButton 
+             label="Salones" 
+             icon="pi pi-home" 
+             class="p-button-text p-button-secondary mr-2"
+             href="/salones">
+          </a>
+          <a pButton 
+             label="Usuarios" 
+             icon="pi pi-users" 
+             class="p-button-text p-button-secondary mr-2"
+             href="/usuarios">
+          </a>
+          <a pButton 
+             label="Eventos" 
+             icon="pi pi-calendar" 
+             class="p-button-text p-button-secondary"
+             href="/eventos">
+          </a>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="end">
+        <div class="user-section">
+          <!-- Usuario logueado -->
+          @if(authService.isLoggedIn()){
+            <div class="user-info">
+              <p-avatar 
+                icon="pi pi-user" 
+                styleClass="mr-2" 
+                size="normal" 
+                shape="circle">
+              </p-avatar>
+              <span class="user-name mr-3">{{authService.getUserName()}}</span>
+              <p-button 
+                label="Cerrar Sesión" 
+                icon="pi pi-sign-out" 
+                iconPos="left" 
+                severity="danger"
+                styleClass="p-button-outlined"
+                (click)="logout()">
+              </p-button>
+            </div>
+          } @else {
+            <!-- Usuario no logueado -->
+            <div class="auth-buttons">
+                <a href="/login">
+                    <p-button 
+                label="Iniciar Sesión" 
+                icon="pi pi-sign-in" 
+                iconPos="left" 
+                styleClass="p-button-outlined mr-2"
+                routerLink="/login">
+              </p-button>
+                </a>
+              <a href="/register">
+                <p-button 
+                label="Registrarse" 
+                icon="pi pi-user-plus" 
+                styleClass="p-button-primary"
+                routerLink="/register">
+              </p-button>
+              </a>
+              
+            </div>
+          }
+        </div>
+      </ng-template>
+    </p-menubar>
+  </div>
+</div>

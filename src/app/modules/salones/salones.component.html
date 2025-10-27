@@ -1,0 +1,149 @@
+
+<p-card header="Gestión de Salones">
+    @if(error()){
+        <div style="color: brown" class="error">
+            Error: {{error()}}
+        </div>
+    }
+
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-bold">Lista de Salones</h2>
+        <p-button 
+            icon="pi pi-plus" 
+            label="Agregar Salón" 
+            [rounded]="true" 
+            (click)="onAdd($event)"
+            severity="success" />
+    </div>
+    
+    <p-toast />
+    <p-confirmdialog />
+
+    @if(modal()){
+        <div class="modal-overlay">
+            <p-button 
+                (click)="onClose()" 
+                icon="pi pi-times" 
+                [rounded]="true" 
+                [text]="true" 
+                [raised]="true" 
+                severity="danger" />
+            <div>
+                @if(formVisible){
+                    <app-form-salon 
+                        [data]="itemSelect()" 
+                        (salir)="onClose()">
+                    </app-form-salon>
+                }
+                @if(dialogVisible){
+                    <app-dialog 
+                        texto="¿Está seguro de borrar el salón?" 
+                        (confirm)="confirmacion($event)">
+                    </app-dialog>
+                }
+            </div>
+        </div>
+    }
+
+    <p-dataview #dv [value]="salones()">
+        <ng-template #list let-salones>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                @for(salon of salones; track salon.id){
+                    <div class="col-span-1">
+                        <div class="border border-surface-200 dark:border-surface-700 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                            <div class="relative">
+                                <img
+                                    class="w-full h-48 object-cover"
+                                    [src]="getMainImage(salon)"
+                                    [alt]="salon.name"
+                                />
+                                <p-tag
+                                    [value]="salon.name"
+                                    [severity]="'success'"
+                                    class="absolute top-2 left-2"
+                                />
+                            </div>
+                            
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-lg font-semibold text-surface-900 dark:text-surface-0">
+                                        {{ salon.name }}
+                                    </h3>
+                                    <p-tag 
+                                        [value]="getCapacity(salon) + ' personas'" 
+                                        severity="info" />
+                                </div>
+
+                                @if(salon.address){
+                                    <p class="text-surface-600 dark:text-surface-300 mb-2">
+                                        <i class="pi pi-map-marker mr-2"></i>
+                                        {{ salon.address }}
+                                    </p>
+                                }
+
+                                <div class="grid grid-cols-2 gap-2 mb-3">
+                                    <div class="flex items-center">
+                                        <i class="pi pi-chair mr-2 text-primary"></i>
+                                        <span class="text-sm">{{ salon.sillas }} sillas</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="pi pi-table mr-2 text-primary"></i>
+                                        <span class="text-sm">{{ salon.mesas }} mesas</span>
+                                    </div>
+                                </div>
+
+                                @if(salon.description){
+                                    <p class="text-surface-500 dark:text-surface-400 text-sm mb-3 line-clamp-2">
+                                        {{ salon.description }}
+                                    </p>
+                                }
+
+                                @if(salon.pricePerHour){
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-lg font-bold text-primary">
+                                            ${{ salon.pricePerHour }}/hora
+                                        </span>
+                                    </div>
+                                }
+
+                                <div class="flex justify-end gap-2 pt-2 border-t border-surface-100 dark:border-surface-600">
+                                    <!--<p-button 
+                                        icon="pi pi-+" 
+                                        label="Reservar" 
+                                        [rounded]="true" 
+                                        (click)="onReservar($event, salon.id)"
+                                        severity="danger" />
+                                    -->
+                                    <p-button 
+                                        (click)="onEliminar($event, salon.id)" 
+                                        icon="pi pi-trash" 
+                                        [rounded]="true" 
+                                        [text]="true" 
+                                        severity="danger" 
+                                        size="small" />
+                                    <p-button 
+                                        (click)="onEditar(salon)" 
+                                        icon="pi pi-pencil" 
+                                        [rounded]="true" 
+                                        [text]="true" 
+                                        severity="secondary" 
+                                        size="small" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                } @empty {
+                    <div class="col-span-full text-center py-8">
+                        <i class="pi pi-inbox text-4xl text-surface-400 mb-2"></i>
+                        <p class="text-surface-500">No hay salones registrados</p>
+                        <p-button 
+                            label="Agregar primer salón" 
+                            icon="pi pi-plus" 
+                            (click)="onAdd($event)"
+                            class="mt-4" />
+                    </div>
+                }
+            </div>
+        </ng-template>
+    </p-dataview>
+</p-card>

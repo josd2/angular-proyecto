@@ -1,0 +1,48 @@
+/* Estilos para el QR */
+.qr-content {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.qr-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+}
+
+.boleto-info {
+  border-left: 4px solid #10b981;
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+/* Transiciones suaves */
+.compra-container {
+  position: relative;
+  min-height: 400px;
+}
+
+.success-header {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

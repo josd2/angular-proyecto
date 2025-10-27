@@ -1,0 +1,169 @@
+<p-panel [header]="editando() ? 'Editar Salón' : 'Nuevo Salón'">
+  <ng-template #icons>
+    <p-button (click)="onSalir()" icon="pi pi-times" [rounded]="true" [text]="true" [raised]="true" severity="danger" />
+  </ng-template>
+  
+  <div>
+    <div class="color:red">
+      {{error()}}
+    </div>
+    
+    <form action="" [formGroup]="datosFormGroup">
+      <!-- Información Básica -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- Nombre -->
+        <div>
+          <p-floatlabel variant="on">
+            <input id="name" [invalid]="hasError('name')" pInputText autocomplete="off" formControlName="name" name="name" />
+            <label for="name">Nombre del Salón *</label>
+          </p-floatlabel>
+          @if(hasError('name')){
+            <p-message severity="error">
+              {{getErrorMessage('name')}}
+            </p-message>
+          }
+        </div>
+
+        <!-- Dirección -->
+        <div>
+          <p-floatlabel variant="on">
+            <input id="address" [invalid]="hasError('address')" pInputText autocomplete="off" formControlName="address" name="address" />
+            <label for="address">Dirección</label>
+          </p-floatlabel>
+        </div>
+      </div>
+
+      <!-- Capacidad y Mobiliario -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <!-- Sillas -->
+        <div>
+          <p-floatlabel variant="on">
+            <p-inputNumber 
+              id="sillas" 
+              [invalid]="hasError('sillas')" 
+              formControlName="sillas" 
+              mode="decimal" 
+              [min]="1"
+            />
+            <label for="sillas">Sillas *</label>
+          </p-floatlabel>
+          @if(hasError('sillas')){
+            <p-message severity="error">
+              {{getErrorMessage('sillas')}}
+            </p-message>
+          }
+        </div>
+
+        <!-- Mesas -->
+        <div>
+          <p-floatlabel variant="on">
+            <p-inputNumber 
+              id="mesas" 
+              [invalid]="hasError('mesas')" 
+              formControlName="mesas" 
+              mode="decimal" 
+              [min]="1"
+            />
+            <label for="mesas">Mesas *</label>
+          </p-floatlabel>
+          @if(hasError('mesas')){
+            <p-message severity="error">
+              {{getErrorMessage('mesas')}}
+            </p-message>
+          }
+        </div>
+
+        <!-- Capacidad -->
+        <div>
+          <p-floatlabel variant="on">
+            <p-inputNumber 
+              id="capacity" 
+              [invalid]="hasError('capacity')" 
+              formControlName="capacity" 
+              mode="decimal" 
+              [min]="1"
+            />
+            <label for="capacity">Capacidad</label>
+          </p-floatlabel>
+        </div>
+      </div>
+
+      <!-- Contacto y Precio -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <!-- Teléfono -->
+        <div>
+          <p-floatlabel variant="on">
+            <input id="phone" pInputText autocomplete="off" formControlName="phone" name="phone" />
+            <label for="phone">Teléfono</label>
+          </p-floatlabel>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <p-floatlabel variant="on">
+            <input id="email" [invalid]="hasError('email')" pInputText autocomplete="off" formControlName="email" name="email" />
+            <label for="email">Email</label>
+          </p-floatlabel>
+          @if(hasError('email')){
+            <p-message severity="error">
+              {{getErrorMessage('email')}}
+            </p-message>
+          }
+        </div>
+      </div>
+
+      <!-- Precio por Hora -->
+      <div class="mb-4">
+        <p-floatlabel variant="on">
+          <p-inputNumber 
+            id="pricePerHour" 
+            [invalid]="hasError('pricePerHour')" 
+            formControlName="pricePerHour" 
+            mode="currency" 
+            currency="USD" 
+            [min]="0"
+          />
+          <label for="pricePerHour">Precio por Hora</label>
+        </p-floatlabel>
+        @if(hasError('pricePerHour')){
+          <p-message severity="error">
+            {{getErrorMessage('pricePerHour')}}
+          </p-message>
+        }
+      </div>
+
+      <!-- Descripción -->
+      <div class="mb-4">
+        <p-floatlabel variant="on">
+          <textarea 
+            id="description" 
+            pInputTextarea 
+            formControlName="description" 
+            rows="3" 
+            style="resize: none;"
+            placeholder="Descripción del salón..."
+          ></textarea>
+          <label for="description">Descripción</label>
+        </p-floatlabel>
+      </div>
+
+      <!-- Botones -->
+      <div class="flex gap-2 justify-end">
+        <p-button 
+          (click)="onSalir()" 
+          label="Cancelar" 
+          severity="secondary" 
+          [disabled]="loading()" 
+        />
+        <p-button 
+          (click)="guardar()" 
+          [label]="editando() ? 'Actualizar' : 'Guardar'" 
+          icon="pi pi-check" 
+          iconPos="right" 
+          [loading]="loading()" 
+          [disabled]="datosFormGroup.invalid"
+        />
+      </div>
+    </form>
+  </div>
+</p-panel>

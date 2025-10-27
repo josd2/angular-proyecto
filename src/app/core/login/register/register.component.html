@@ -1,0 +1,156 @@
+<p-panel header="Registro de Usuario">
+  <div>
+    <!-- Mensajes de error general -->
+    <div class="color:red">
+      {{error()}}
+    </div>
+    
+    <!-- Debug info (puedes eliminar esto en producción) -->
+
+    <form action="" [formGroup]="registerForm" (ngSubmit)="register()">
+      <div class="grid grid-cols-1 gap-4">
+        
+        <!-- Campo Nombre -->
+        <div>
+          <p-floatlabel variant="on">
+            <input 
+              id="name" 
+              [invalid]="hasError('name')" 
+              pInputText 
+              autocomplete="off" 
+              formControlName="name" 
+              name="name" 
+            />
+            <label for="name">Nombre Completo</label>
+          </p-floatlabel>
+
+          @if(hasError('name')){
+            <p-message severity="error">
+              {{getErrorMessage('name')}}
+            </p-message>
+          }
+        </div>
+
+        <!-- Campo Email -->
+        <div>
+          <p-floatlabel variant="on">
+            <input 
+              id="email" 
+              [invalid]="hasError('email')" 
+              pInputText 
+              autocomplete="off" 
+              formControlName="email" 
+              name="email" 
+              (input)="onEmailChange()"
+            />
+            <label for="email">Email</label>
+          </p-floatlabel>
+
+          @if(hasError('email')){
+            <p-message severity="error">
+              {{getErrorMessage('email')}}
+            </p-message>
+          }
+          @if (emailError()) {
+            <p-message severity="error">
+              {{ emailError() }}
+            </p-message>
+          }
+        </div>
+
+        <!-- Campo Password -->
+        <div>
+          <p-floatlabel variant="on">
+            <input 
+              id="password" 
+              [invalid]="hasError('password')" 
+              pInputText 
+              autocomplete="off" 
+              formControlName="password" 
+              name="password" 
+              type="password" 
+            />
+            <label for="password">Contraseña</label>
+          </p-floatlabel>
+
+          @if(hasError('password')){
+            <p-message severity="error">
+              {{getErrorMessage('password')}}
+            </p-message>
+          }
+        </div>
+
+        <!-- Campo Confirmar Password -->
+        <div>
+          <p-floatlabel variant="on">
+            <input 
+              id="confirmPassword" 
+              [invalid]="hasError('confirmPassword') || registerForm.errors?.['passwordMismatch']" 
+              pInputText 
+              autocomplete="off" 
+              formControlName="confirmPassword" 
+              name="confirmPassword" 
+              type="password" 
+            />
+            <label for="confirmPassword">Confirmar Contraseña</label>
+          </p-floatlabel>
+
+          @if(hasError('confirmPassword')){
+            <p-message severity="error">
+              {{getErrorMessage('confirmPassword')}}
+            </p-message>
+          }
+          @if (registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched) {
+            <p-message severity="error">
+              Las contraseñas no coinciden
+            </p-message>
+          }
+        </div>
+
+        <!-- Campo Rol (opcional, puedes mantenerlo oculto o mostrarlo) -->
+        <div style="display: none;">
+          <p-floatlabel variant="on">
+            <input 
+              id="rol" 
+              pInputText 
+              autocomplete="off" 
+              formControlName="rol" 
+              name="rol" 
+            />
+            <label for="rol">Rol</label>
+          </p-floatlabel>
+        </div>
+
+      </div>
+      
+      <!-- Mensaje de éxito -->
+      @if (success()) {
+        <div class="mt-4">
+          <p-message severity="success">
+            ¡Registro exitoso! Redirigiendo al login...
+          </p-message>
+        </div>
+      }
+
+      <!-- Botones de acción -->
+      <div class="mt-4 flex gap-2">
+        <p-button 
+          type="submit" 
+          label="Registrarse" 
+          icon="pi pi-user-plus" 
+          iconPos="right" 
+          [loading]="loading()" 
+          [disabled]="success()"
+        />
+        
+        <p-button 
+          label="Ir al Login" 
+          icon="pi pi-sign-in" 
+          iconPos="right" 
+          styleClass="p-button-outlined p-button-secondary"
+          (click)="goToLogin()"
+        />
+      </div>
+    </form>
+  </div>
+</p-panel>

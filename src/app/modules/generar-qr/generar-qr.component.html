@@ -1,0 +1,78 @@
+<!-- Modal para mostrar el QR después de la compra -->
+<p-dialog 
+    header="¡Compra Exitosa!" 
+    [visible]="mostrarModalQr()" 
+    (onHide)="cerrarModal()"
+    [modal]="true" 
+    [style]="{ width: '500px' }"
+    [closable]="true"
+    [closeOnEscape]="true">
+    
+    <div class="qr-modal-content text-center">
+        <i class="pi pi-check-circle text-5xl text-green-500 mb-3"></i>
+        
+        <h3 class="text-xl font-bold text-surface-900 mb-2">
+            Boleto Generado
+        </h3>
+        
+        <!-- Debug info -->
+        <div class="debug-info mb-4 p-2 bg-yellow-100 rounded text-xs">
+            <p><strong>Texto QR:</strong> {{ generarContenidoQr() }}</p>
+            <p><strong>Compra Data:</strong> {{ compraData() | json }}</p>
+        </div>
+
+        <p class="text-surface-600 mb-4">
+            Tu boleto para <strong>{{ evento()?.name }}</strong> ha sido generado exitosamente.
+        </p>
+
+        <!-- Componente QR -->
+        <div class="qr-container mb-4 p-4 bg-gray-100 rounded-lg">
+            <app-generar-qr 
+                #qrComponent
+                [texto]="generarContenidoQr()"
+                [tamano]="200"
+                [colorOscuro]="'#1f2937'"
+                [colorClaro]="'#ffffff'">
+            </app-generar-qr>
+        </div>
+
+        <!-- Información del boleto -->
+        <div class="boleto-info bg-surface-50 p-3 rounded-lg mb-4 text-sm">
+            <div class="flex justify-between mb-1">
+                <span class="text-surface-600">Código:</span>
+                <strong>{{ compraData()?.codigoQr }}</strong>
+            </div>
+            <div class="flex justify-between mb-1">
+                <span class="text-surface-600">Evento:</span>
+                <span>{{ evento()?.name }}</span>
+            </div>
+            <div class="flex justify-between mb-1">
+                <span class="text-surface-600">Fecha compra:</span>
+                <span>{{ compraData()?.fechaCompra | date:'short' }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-surface-600">Precio:</span>
+                <span class="font-semibold">{{ getPrecioFormateado() }}</span>
+            </div>
+        </div>
+
+        <p class="text-xs text-surface-500 mb-4">
+            Presenta este código QR en la entrada del evento para validar tu acceso.
+        </p>
+
+        <!-- Botones del modal -->
+        <div class="flex gap-2 justify-center">
+            <p-button 
+                label="Descargar QR" 
+                icon="pi pi-download" 
+                severity="info" 
+                (click)="descargarQr()" />
+            
+            <p-button 
+                label="Cerrar" 
+                icon="pi pi-check" 
+                severity="success" 
+                (click)="continuar()" />
+        </div>
+    </div>
+</p-dialog>
